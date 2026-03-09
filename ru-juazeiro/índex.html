@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto – Restaurante Universitário</title>
+
+  <style>
+    .equipe{
+display:flex;
+justify-content:center;
+gap:35px;
+flex-wrap:wrap;
+margin-top:25px;
+}
+
+.membro{
+text-align:center;
+}
+
+.membro img{
+width:100px;
+height:100px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid #7dcfb6;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+transition:0.3s;
+}
+
+.membro img:hover{
+transform:scale(1.05);
+}
+
+.membro p{
+margin-top:8px;
+font-weight:600;
+color:#333;
+}
+    :root{
+      --bg:#f7f9f8;
+      --card:#ffffff;
+      --line:#e4ebe7;
+      --text:#24312b;
+      --muted:#6f7d76;
+      --primary:#7dcfb6;
+      --primary-2:#bfe9dc;
+      --accent:#5fb89a;
+      --ok:#69c28e;
+      --shadow:0 10px 30px rgba(40,60,50,.08);
+      --radius:18px;
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:24px 16px 50px;
+    }
+
+    .top{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:24px;
+      margin-bottom:20px;
+    }
+
+    .top h1{
+      font-size:2rem;
+      line-height:1.15;
+      margin-bottom:10px;
+    }
+
+    .sub{
+      color:var(--muted);
+      font-size:1rem;
+      line-height:1.5;
+      margin-bottom:14px;
+    }
+
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:18px;
+    }
+
+    .pill{
+      background:#f1f6f3;
+      border:1px solid var(--line);
+      color:#406356;
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:.95rem;
+    }
+
+    .menu{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      border-top:1px solid var(--line);
+      padding-top:16px;
+    }
+
+    .menu button{
+      background:#fff;
+      border:none;
+      border-bottom:3px solid transparent;
+      padding:10px 4px;
+      color:#65746d;
+      cursor:pointer;
+      font-size:1rem;
+    }
+
+    .menu button.active{
+      color:#2e5d4c;
+      border-bottom:3px solid var(--primary);
+      font-weight:700;
+    }
+
+    .tab{
+      display:none;
+      margin-top:18px;
+    }
+
+    .tab.active{
+      display:block;
+    }
+
+    .section{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:24px;
+      margin-bottom:18px;
+    }
+
+    .section h2{
+      font-size:2rem;
+      margin-bottom:14px;
+    }
+
+    .section p{
+      color:#4f5d57;
+      line-height:1.7;
+      margin-bottom:14px;
+      font-size:1rem;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+      margin-top:18px;
+    }
+
+    .card{
+      background:#fbfcfb;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .card h3{
+      font-size:1.15rem;
+      margin-bottom:10px;
+      color:#2d5e4d;
+    }
+
+    .card ul{
+      padding-left:18px;
+      color:#4f5d57;
+      line-height:1.7;
+    }
+
+    .card li{
+      margin-bottom:6px;
+    }
+
+    .checklist{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .check{
+      background:#fbfcfb;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      font-size:1rem;
+      color:#44524c;
+    }
+
+    .check .box{
+      width:20px;
+      height:20px;
+      border-radius:6px;
+      background:var(--ok);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:.85rem;
+      flex-shrink:0;
+      margin-top:2px;
+    }
+
+    .hero-cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:18px;
+    }
+
+    .hero-card{
+      background:#fbfcfb;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .hero-card h3{
+      color:#2d5e4d;
+      margin-bottom:10px;
+      font-size:1.08rem;
+    }
+
+    .hero-card p, .hero-card li{
+      color:#56655f;
+      line-height:1.6;
+      font-size:.98rem;
+    }
+
+    .hero-card ul{
+      padding-left:18px;
+      margin-top:6px;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+
+    .gallery figure{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .gallery img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+      display:block;
+    }
+
+    .gallery figcaption{
+      padding:12px;
+      font-size:.92rem;
+      color:#60706a;
+      line-height:1.5;
+    }
+
+    .highlight{
+      background:linear-gradient(135deg,#edf8f3,#f7fbf9);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      margin-top:14px;
+      color:#476056;
+      line-height:1.7;
+    }
+
+    .footer-note{
+      text-align:center;
+      color:#7b8882;
+      font-size:.9rem;
+      margin-top:16px;
+    }
+
+    @media (max-width:900px){
+      .grid,
+      .hero-cards,
+      .gallery,
+      .checklist{
+        grid-template-columns:1fr;
+      }
+
+      .top h1,
+      .section h2{
+        font-size:1.6rem;
+      }
+    }
+
+    details.aprofundar {
+  margin-top: 14px;
+  border: 1px solid #dfe7e3;
+  border-radius: 14px;
+  background: #fbfcfb;
+  overflow: hidden;
+}
+
+details.aprofundar summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  font-weight: 600;
+  color: #2f5f4e;
+  background: #f3f8f5;
+  border-bottom: 1px solid transparent;
+}
+
+details.aprofundar summary::-webkit-details-marker {
+  display: none;
+}
+
+details.aprofundar[open] summary {
+  border-bottom: 1px solid #dfe7e3;
+}
+
+details.aprofundar summary::before {
+  content: "▶ ";
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+details.aprofundar[open] summary::before {
+  content: "▼ ";
+}
+
+.details-content {
+  padding: 16px;
+  color: #4f5d57;
+  line-height: 1.7;
+}
+
+.details-content p {
+  margin-bottom: 12px;
+}
+
+.details-content h4{
+  margin: 16px 0 8px;
+  color:#2f5f4e;
+  font-size:16px;
+}
+
+.details-content p{
+  margin-bottom:12px;
+}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="top">
+      <h1>Projeto – Restaurante Universitário</h1>
+      <h3 style="text-align:center;margin-top:25px;color:#444">Equipe do Projeto</h3>
+
+<div class="equipe">
+
+<div class="membro">
+<img src="rafael.jpg">
+<p>Francisco Rafael</p>
+</div>
+
+<div class="membro">
+<img src="joao.jpg">
+<p>João Paulo</p>
+</div>
+
+<div class="membro">
+<img src="pedro.jpg">
+<p>Pedro Arthur</p>
+</div>
+
+<div class="membro">
+<img src="rychard.jpg">
+<p>Rychard Sobreira</p>
+</div>
+
+<div class="membro">
+<img src="dulce.jpg">
+<p>Dulce Maria</p>
+</div>
+
+</div>
+      <p class="sub">
+        Disciplina: Prática Profissional Supervisionada<br>
+        Professor: Thiago Ribeiro Francelino
+      </p>
+      
+      <div class="meta">
+        <div class="pill">✅ Em andamento</div>
+        <div class="pill">📘 Entrega 1 concluída</div>
+        <div class="pill">📅 06/02/2026</div>
+      </div>
+
+      <p class="sub">
+        Website desenvolvido para registrar a evolução do projeto, reunindo as definições iniciais, os estudos do terreno, o programa arquitetônico e a organização da primeira entrega.
+      </p>
+
+      <nav class="menu">
+        <button class="tab-btn active" data-tab="geral">Visão Geral</button>
+        <button class="tab-btn" data-tab="entrega">Entregas</button>
+        <button class="tab-btn" data-tab="termo">Termo</button>
+        <button class="tab-btn" data-tab="plano">Plano</button>
+        <button class="tab-btn" data-tab="programa">Programa</button>
+        <button class="tab-btn" data-tab="diagnostico">Diagnóstico</button>
+        <button class="tab-btn" data-tab="partido">Partido</button>
+      </nav>
+    </header>
+
+    <!-- VISÃO GERAL -->
+    <section id="geral" class="tab active section">
+      <h2>Visão Geral</h2>
+      <p>
+        Este site foi elaborado para apresentar, de forma objetiva e organizada, o desenvolvimento inicial do projeto de um Restaurante Universitário em Juazeiro do Norte – CE. A proposta reúne as informações fundamentais da primeira etapa de estudo, incluindo leitura do terreno, diretrizes de funcionamento, programa de necessidades, partido arquitetônico e organização metodológica do trabalho.
+      </p>
+
+      <div class="hero-cards">
+        <div class="hero-card">
+          <h3>📍 Dados do Terreno</h3>
+          <ul>
+            <li>Área estimada: 25 m x 25 m</li>
+            <li>Área total: 625 m²</li>
+            <li>Localização: R. Delegado Odilon Gregório de Lacerda</li>
+            <li>Lote com configuração regular e potencial de boa implantação</li>
+          </ul>
+        </div>
+
+        <div class="hero-card">
+          <h3>🏢 Diretrizes de Funcionamento</h3>
+          <ul>
+            <li>Equipamento voltado ao atendimento da comunidade acadêmica</li>
+            <li>Organização funcional clara entre público, produção e apoio</li>
+            <li>Ênfase em conforto, acessibilidade e eficiência operacional</li>
+            <li>Fluxos independentes entre usuários e serviço</li>
+          </ul>
+        </div>
+
+        <div class="hero-card">
+          <h3>📊 Capacidade Estimada</h3>
+          <ul>
+            <li>Estimativa preliminar: 100 a 140 usuários por turno</li>
+            <li>Faixa inicial compatível com o lote em estudo</li>
+            <li>Previsão sujeita a ajustes nas etapas seguintes</li>
+            <li>Dimensionamento vinculado ao programa arquitetônico final</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight">
+        O estudo parte do entendimento de que o Restaurante Universitário deverá responder às demandas de alimentação coletiva com qualidade espacial, fluidez operacional e adequação urbana, funcionando como um equipamento de apoio institucional relevante para o contexto acadêmico.
+      </div>
+    </section>
+
+    <!-- ENTREGA -->
+    <section id="entrega" class="tab section">
+      <h2>Entrega 1 · 06/02/2026</h2>
+      <p>
+        A primeira entrega oficial foi organizada como etapa de consolidação conceitual do projeto, reunindo o conteúdo base necessário para a apresentação acadêmica: estrutura do site, planejamento do trabalho, diagnóstico do lote, programa de necessidades e partido arquitetônico.
+      </p>
+
+      <div class="checklist">
+        <div class="check"><div class="box">✓</div><div>Website do projeto finalizado</div></div>
+        <div class="check"><div class="box">✓</div><div>Atividades organizadas no Trello</div></div>
+        <div class="check"><div class="box">✓</div><div>Termo de abertura concluído</div></div>
+        <div class="check"><div class="box">✓</div><div>Plano de trabalho estruturado</div></div>
+        <div class="check"><div class="box">✓</div><div>Programa de necessidades definido</div></div>
+        <div class="check"><div class="box">✓</div><div>Diagnóstico do local concluído</div></div>
+        <div class="check"><div class="box">✓</div><div>Partido arquitetônico elaborado</div></div>
+        <div class="check"><div class="box">✓</div><div>Material visual pronto para apresentação</div></div>
+      </div>
+    </section>
+    <div style="margin-top:30px; text-align:center;">
+
+      <a href="https://trello.com/invite/b/adEzr8wE/ATTIb37f1e7fc7c60a9d73a5986eae906574A75DEF22/restaurante-universitario" 
+      target="_blank"
+      style="
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      padding:16px 30px;
+      background:#0079BF;
+      color:white;
+      font-size:20px;
+      font-weight:600;
+      border-radius:14px;
+      text-decoration:none;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+      ">
+      
+      <img src="trello.png" width="28">
+      
+      Abrir Trello do Projeto
+      
+      </a>
+      
+      </div>
+    <!-- TERMO -->
+    <section id="termo" class="tab section">
+      <h2>Termo de Abertura</h2>
+      <p>
+        O projeto do Restaurante Universitário foi concebido como estudo preliminar para implantação de um equipamento de alimentação coletiva voltado ao atendimento de estudantes, professores e servidores. A proposta se estrutura a partir da necessidade de oferecer um espaço funcional, acessível e eficiente, capaz de responder à demanda institucional com qualidade ambiental e organização operacional.
+      </p>
+      <p>
+        Nesta etapa inicial, o objetivo principal consiste em desenvolver a base conceitual do projeto, registrando os critérios de implantação, os condicionantes do terreno, o programa preliminar e as diretrizes arquitetônicas adotadas. O trabalho também busca sistematizar, em plataforma digital, a evolução do projeto e a organização de suas entregas acadêmicas.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Objetivo Geral</h3>
+          <p>
+            Desenvolver a proposta inicial do Restaurante Universitário, articulando leitura do lote, definição programática e diretrizes arquitetônicas compatíveis com o uso institucional previsto.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Objetivos Específicos</h3>
+          <ul>
+            <li>Realizar diagnóstico preliminar do terreno</li>
+            <li>Definir o programa de necessidades</li>
+            <li>Estabelecer diretrizes de setorização e fluxos</li>
+            <li>Organizar visualmente a primeira entrega do projeto</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANO -->
+    <section id="plano" class="tab section">
+      <h2>Plano de Trabalho</h2>
+      <p>
+        A condução do projeto foi organizada em etapas sequenciais, com foco na clareza metodológica e na consolidação progressiva das decisões. O plano de trabalho estrutura o processo desde a leitura inicial do lote até a apresentação dos conteúdos da Entrega 1.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Etapas Desenvolvidas</h3>
+          <ul>
+            <li>Levantamento preliminar do lote e contexto urbano</li>
+            <li>Registro fotográfico e leitura espacial do terreno</li>
+            <li>Definição do termo de abertura</li>
+            <li>Construção do programa de necessidades</li>
+            <li>Elaboração do partido arquitetônico</li>
+            <li>Organização final do site para apresentação</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Critério Metodológico</h3>
+          <p>
+            O projeto foi desenvolvido a partir da relação entre análise do lugar, demanda funcional e coerência arquitetônica. A metodologia adotada valoriza a leitura do contexto, a racionalidade dos fluxos e a construção de uma proposta compatível com o terreno e com o uso acadêmico previsto.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMA -->
+    <section id="programa" class="tab section">
+      <h2>Programa de Necessidades</h2>
+      <p>
+        O programa de necessidades foi estruturado com base nas exigências fundamentais de um restaurante universitário de porte médio, considerando a área disponível, o funcionamento do equipamento e a necessidade de articulação entre setor público, setor de produção e áreas de apoio.
+      </p>
+<details class="aprofundar">
+  <summary>Aprofundar programa de necessidades</summary>
+  <div class="details-content">
+
+    <h4>Contextualização</h4>
+    <p>
+      O programa de necessidades corresponde à sistematização dos ambientes e setores indispensáveis ao funcionamento do Restaurante Universitário. Mais do que uma listagem de espaços, ele constitui um instrumento de organização projetual, traduzindo as atividades previstas em exigências espaciais concretas. Sua elaboração permite estabelecer relações entre uso, dimensão, circulação e apoio técnico, funcionando como elo entre a leitura do terreno e o desenvolvimento do partido arquitetônico.
+    </p>
+
+    <h4>Estrutura geral do programa</h4>
+    <p>
+      Para este estudo preliminar, o programa foi organizado em três grupos principais: setor público, setor de produção e setor de apoio. Essa divisão busca responder à lógica operacional de um equipamento de alimentação coletiva, distinguindo claramente os ambientes destinados aos usuários, os espaços técnicos de produção alimentar e as áreas complementares necessárias ao funcionamento global do restaurante.
+    </p>
+
+    <h4>Setor público</h4>
+    <p>
+      O setor público reúne os ambientes diretamente relacionados à experiência do usuário, incluindo entrada, área de recepção e organização de filas, distribuição, salão de refeições e sanitários acessíveis. Esses espaços precisam ser pensados de forma integrada, assegurando circulação intuitiva, leitura espacial clara e conforto no uso. Em um restaurante universitário, o desempenho desse setor é decisivo, pois concentra os momentos de chegada, espera, retirada da refeição, permanência e saída.
+    </p>
+
+    <p>
+      O salão de refeições, em especial, deve ser dimensionado de maneira compatível com a estimativa preliminar de atendimento, prevendo não apenas lugares sentados, mas também áreas de circulação adequadas. A qualidade desse espaço influencia diretamente a percepção do equipamento, devendo conciliar funcionalidade, conforto térmico, acessibilidade e ambiência institucional.
+    </p>
+
+    <h4>Setor de produção</h4>
+    <p>
+      O setor de produção concentra os ambientes vinculados ao funcionamento técnico do restaurante, compreendendo recebimento de insumos, armazenamento, refrigeração, pré-preparo, cozinha quente, distribuição e lavagem. Esse conjunto deve obedecer a uma lógica operacional contínua, de forma que os processos ocorram de maneira ordenada e eficiente. Em projetos dessa natureza, a relação entre esses ambientes é determinante para reduzir conflitos, evitar desperdícios e assegurar melhor desempenho funcional.
+    </p>
+
+    <p>
+      A sequência entre armazenamento, preparo e distribuição deve ser pensada de forma linear e racional, enquanto a lavagem e o manejo de resíduos precisam ser posicionados de modo a não interferir negativamente sobre os demais fluxos. Essa organização reforça a necessidade de compreender o programa não apenas como conjunto de salas, mas como sistema articulado de operações.
+    </p>
+
+    <h4>Setor de apoio</h4>
+    <p>
+      O setor de apoio compreende áreas administrativas, espaços de funcionários, circulação técnica e área destinada a resíduos. Embora nem sempre sejam os espaços mais visíveis ao usuário, esses ambientes são fundamentais para o funcionamento contínuo do equipamento. Eles garantem suporte à gestão do restaurante, às rotinas de trabalho da equipe e à manutenção das condições adequadas de uso e operação.
+    </p>
+
+    <h4>Dimensionamento preliminar</h4>
+    <p>
+      Com base na área do terreno e no caráter preliminar do estudo, adotou-se uma estimativa inicial de atendimento entre 100 e 140 usuários por turno, com faixa de 80 a 100 lugares sentados. Essa estimativa busca compatibilizar a dimensão do lote com a necessidade de reservar áreas suficientes para produção, apoio e circulação. O dimensionamento definitivo deverá ser ajustado nas etapas seguintes, conforme o amadurecimento do projeto e a definição mais precisa das relações entre os ambientes.
+    </p>
+
+    <h4>Implicações projetuais</h4>
+    <p>
+      O programa de necessidades, portanto, estabelece a base funcional do projeto. É a partir dele que se tornam possíveis as decisões de setorização, fluxo, implantação e partido arquitetônico. Sua principal contribuição nesta etapa é fornecer uma estrutura clara de funcionamento, assegurando que o futuro Restaurante Universitário seja pensado de maneira coerente, equilibrada e compatível com as demandas de um equipamento coletivo institucional.
+    </p>
+
+  </div>
+</details>
+      <div class="grid">
+        <div class="card">
+          <h3>Setor Público</h3>
+          <ul>
+            <li>Acesso principal e recepção</li>
+            <li>Área de espera / organização de filas</li>
+            <li>Distribuição / balcão de atendimento</li>
+            <li>Salão de refeições</li>
+            <li>Sanitários acessíveis</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Setor de Produção</h3>
+          <ul>
+            <li>Recebimento de insumos</li>
+            <li>Armazenamento / depósito</li>
+            <li>Câmara fria / refrigeração</li>
+            <li>Pré-preparo e cozinha quente</li>
+            <li>Lavagem e apoio operacional</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Setor de Apoio</h3>
+          <ul>
+            <li>Administração</li>
+            <li>Área de funcionários</li>
+            <li>Resíduos</li>
+            <li>Circulação técnica</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Dimensionamento Inicial</h3>
+          <p>
+            Considerando o lote de 625 m², adotou-se estimativa preliminar de atendimento entre 100 e 140 usuários por turno, com faixa inicial de 80 a 100 lugares sentados, sujeita a refinamentos nas etapas futuras de desenvolvimento arquitetônico.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGNÓSTICO -->
+    <section id="diagnostico" class="tab section">
+      <h2>Diagnóstico do Local / Condicionantes</h2>
+      <p>
+        O terreno em estudo localiza-se em Juazeiro do Norte – CE, na Rua Delegado Odilon Gregório de Lacerda, e apresenta configuração regular, com dimensões aproximadas de 25 m x 25 m. A leitura inicial do lote indica bom potencial de implantação, com acesso facilitado por vias urbanas e inserção em área já ocupada por edificações residenciais e institucionais.
+      </p>
+      <h3>Localização do Terreno</h3>
+
+<iframe
+src="https://www.google.com/maps?q=Rua%20Delegado%20Odilon%20Gregorio%20de%20Lacerda%2C%20Juazeiro%20do%20Norte%20CE&output=embed"
+width="100%"
+height="350"
+style="border:0; border-radius:12px; margin-top:10px; margin-bottom:20px;"
+loading="lazy">
+</iframe>
+      <p>
+        O levantamento fotográfico e a visualização aérea evidenciam lote amplo, com baixa ocupação atual, presença significativa de vegetação espontânea e topografia aparentemente favorável à ocupação. Essas características contribuem para uma implantação mais racional, permitindo flexibilidade na organização dos setores e adequação das circulações principais.
+      </p>
+<details class="aprofundar">
+  <summary>Aprofundar análise do terreno</summary>
+  <div class="details-content">
+
+    <h4>Contextualização</h4>
+    <p>
+      O diagnóstico do local constitui uma etapa essencial no desenvolvimento do projeto arquitetônico, pois permite compreender as condições físicas, urbanas e ambientais do terreno, orientando as decisões de implantação, setorização e funcionamento do equipamento proposto. No caso do Restaurante Universitário, essa análise assume papel estratégico, uma vez que o lote deverá acomodar um programa de alimentação coletiva, com exigências específicas de acessibilidade, conforto ambiental, organização funcional e compatibilidade com o entorno urbano.
+    </p>
+
+    <h4>Caracterização física do lote</h4>
+    <p>
+      O terreno em estudo localiza-se na Rua Delegado Odilon Gregório de Lacerda, em Juazeiro do Norte – CE, e apresenta dimensões aproximadas de 25 m x 25 m, totalizando cerca de 625 m². Sua configuração regular constitui um aspecto favorável ao desenvolvimento do projeto, pois facilita a definição dos acessos, a distribuição dos setores e a construção de uma implantação racional. A leitura inicial indica um lote com baixa ocupação, presença de vegetação espontânea e potencial adequado para receber um equipamento institucional de porte médio.
+    </p>
+
+    <h4>Leitura urbana e entorno imediato</h4>
+    <p>
+      No contexto urbano, o lote se insere em área já integrada à malha da cidade, com vias de acesso, ocupações vizinhas e infraestrutura básica. Esse aspecto é relevante porque reforça a viabilidade de implantação do restaurante como equipamento de apoio coletivo. A relação com o entorno também contribui para definir critérios de visibilidade, acessibilidade e articulação com a dinâmica local, permitindo compreender o projeto não como elemento isolado, mas como parte de um tecido urbano em funcionamento.
+    </p>
+
+    <p>
+      A presença de ocupações vizinhas e a leitura das vias circundantes indicam a necessidade de organizar de forma clara os pontos de entrada e saída, garantindo boa relação entre o lote e a circulação externa. Para um equipamento universitário, essa clareza é importante não apenas no uso cotidiano, mas também na percepção institucional do edifício.
+    </p>
+
+    <h4>Condicionantes ambientais</h4>
+    <p>
+      Considerando as características climáticas de Juazeiro do Norte, o projeto deverá incorporar estratégias compatíveis com o clima quente predominante da região. Nesse sentido, aspectos como orientação solar, ventilação natural, sombreamento e escolha de materiais devem ser entendidos como elementos estruturadores da proposta arquitetônica. A implantação futura deverá buscar favorecer ventilação cruzada, proteção das fachadas mais expostas e criação de condições de conforto térmico para usuários e funcionários.
+    </p>
+
+    <h4>Condicionantes legais e urbanísticas</h4>
+    <p>
+      Além da leitura física e ambiental, o diagnóstico evidencia a necessidade de verificação dos parâmetros urbanísticos aplicáveis ao lote, incluindo recuos, uso permitido, taxa de ocupação, acessibilidade e demais exigências previstas pela legislação municipal. Ainda que esta etapa do trabalho possua caráter preliminar, a consideração dessas condicionantes é indispensável para assegurar que as decisões projetuais avancem em sintonia com a viabilidade técnica e normativa da proposta.
+    </p>
+
+    <h4>Implicações para o projeto</h4>
+    <p>
+      A síntese do diagnóstico aponta um lote com condições favoráveis ao desenvolvimento do estudo: forma regular, boa inserção urbana, área compatível com a proposta e potencial de organização racional dos setores. Ao mesmo tempo, o terreno exige atenção às condições climáticas e às exigências legais, que deverão orientar as próximas etapas do projeto. Dessa forma, o diagnóstico não apenas descreve o lugar, mas fornece a base crítica para a construção do programa, da setorização e do partido arquitetônico.
+    </p>
+
+  </div>
+</details>
+      <div class="gallery">
+        <figure>
+          <img src="terreno-aereo.jpg" alt="Vista aérea do terreno">
+          <figcaption>
+            Vista aérea do lote, evidenciando sua forma regular, a posição de esquina e a relação com a malha viária local.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="terreno-frontal.jpg" alt="Vista frontal do terreno">
+          <figcaption>
+            Vista frontal do terreno, mostrando área aberta, vegetação rasteira e potencial de acesso direto pela via pública.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="terreno-panorama.jpg" alt="Vista panorâmica do entorno do terreno">
+          <figcaption>
+            Vista panorâmica do lote e de seu entorno imediato, com percepção da ocupação vizinha, da ambiência urbana e da escala do terreno.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Leitura Urbana</h3>
+          <ul>
+            <li>Inserção em tecido urbano em consolidação</li>
+            <li>Presença de vias locais e acessibilidade viária</li>
+            <li>Entorno com ocupação mista, predominantemente residencial</li>
+            <li>Potencial para boa visibilidade e fácil identificação do equipamento</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Condicionantes Identificados</h3>
+          <ul>
+            <li>Necessidade de verificação detalhada dos parâmetros urbanísticos vigentes</li>
+            <li>Tratamento da vegetação existente e limpeza da área</li>
+            <li>Definição clara dos acessos público e técnico</li>
+            <li>Resposta arquitetônica ao clima quente e à incidência solar</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIDO -->
+    <section id="partido" class="tab section">
+      <h2>Partido Arquitetônico</h2>
+      <p>
+        O partido arquitetônico proposto baseia-se na organização clara dos setores e na separação eficiente entre fluxos públicos e operacionais. A configuração regular do terreno favorece uma implantação objetiva, permitindo distribuir o programa de forma racional, com leitura espacial simples e funcionamento compatível com um equipamento de alimentação coletiva.
+      </p>
+      <p>
+        As diretrizes adotadas priorizam acessibilidade, ventilação, iluminação natural e conforto térmico, além de buscar articulação adequada entre entrada, área de distribuição, salão de refeições, cozinha e apoio. O objetivo é criar um conjunto funcional, legível e adaptável, que valorize o uso institucional e a experiência do usuário.
+      </p>
+<details class="aprofundar">
+  <summary>Aprofundar partido e fluxos</summary>
+  <div class="details-content">
+
+    <h4>Conceito geral do partido</h4>
+    <p>
+      O partido arquitetônico adotado para o Restaurante Universitário parte da busca por uma arquitetura funcional, clara e compatível com a lógica de uso coletivo do equipamento. Nesse sentido, o edifício é compreendido como um sistema organizado de relações entre usuários, produção e apoio, e não apenas como uma composição formal. A forma regular do lote contribui para esse raciocínio, pois permite estruturar a implantação com maior objetividade, favorecendo a distribuição racional dos setores e a leitura espacial do conjunto.
+    </p>
+
+    <h4>Princípios adotados</h4>
+    <p>
+      Os princípios orientadores do partido são: clareza funcional, setorização eficiente, separação de fluxos, acessibilidade, conforto ambiental e legibilidade institucional. Esses critérios foram adotados para garantir que o restaurante não apenas atenda às exigências básicas de funcionamento, mas também ofereça uma experiência espacial organizada, confortável e coerente com sua finalidade pública e acadêmica.
+    </p>
+
+    <h4>Fluxo do usuário</h4>
+    <p>
+      O fluxo do usuário constitui elemento central da proposta. A sequência ideal foi pensada a partir da lógica entrada → organização da fila → distribuição → salão de refeições → saída. Essa linearidade reduz ambiguidades, evita cruzamentos desnecessários e facilita a leitura do espaço pelos usuários. Em horários de maior movimento, um fluxo claro torna-se ainda mais importante, pois contribui para o bom desempenho do equipamento e para a percepção de ordem no ambiente.
+    </p>
+
+    <p>
+      No partido arquitetônico, essa circulação pública deve ser tratada como percurso principal do edifício, com acessos claramente identificáveis, espaços de espera compatíveis com a demanda e ligação direta com o salão de refeições. Dessa forma, o projeto orienta o usuário de maneira natural, sem depender exclusivamente de sinalização complementar.
+    </p>
+
+    <h4>Fluxo operacional</h4>
+    <p>
+      Paralelamente ao fluxo do usuário, o projeto exige organização do fluxo operacional, que compreende recebimento de mercadorias, armazenamento, refrigeração, pré-preparo, preparo, distribuição, lavagem e resíduos. Esse circuito interno precisa ocorrer de maneira reservada e eficiente, evitando interferência sobre as áreas públicas. O bom desempenho do restaurante depende justamente dessa separação: enquanto o usuário percebe um espaço claro e acolhedor, a área técnica opera como núcleo de produção articulado e funcional.
+    </p>
+
+    <p>
+      A distribuição dos ambientes produtivos deve obedecer a uma lógica contínua, aproximando etapas complementares e afastando atividades incompatíveis. Com isso, o partido arquitetônico passa a ser também uma estratégia de organização do trabalho interno, reduzindo deslocamentos desnecessários e qualificando a operação do equipamento.
+    </p>
+
+    <h4>Setorização e organização espacial</h4>
+    <p>
+      A setorização do conjunto foi pensada a partir de três grandes zonas: setor público, setor de produção e setor de apoio. O setor público deve ocupar posição de fácil leitura e acesso, o setor de produção precisa manter relação direta com a distribuição, e o setor de apoio deve sustentar a operação de forma eficiente, sem comprometer a clareza do conjunto. Essa organização fortalece a coerência espacial do projeto e permite que o edifício funcione como sistema integrado.
+    </p>
+
+    <h4>Conforto ambiental e implantação</h4>
+    <p>
+      O partido também incorpora estratégias relacionadas ao conforto ambiental, entendendo ventilação, iluminação natural e proteção solar como componentes estruturantes da proposta. Em Juazeiro do Norte, tais decisões são especialmente importantes devido às condições climáticas locais. A implantação deverá considerar orientação solar, posicionamento de aberturas, criação de áreas sombreadas e aproveitamento das condições naturais de ventilação, reduzindo impactos térmicos e contribuindo para melhor qualidade ambiental do conjunto.
+    </p>
+
+    <h4>Expressão institucional</h4>
+    <p>
+      Além do desempenho funcional, o partido busca construir uma arquitetura com leitura institucional clara, capaz de expressar organização, acolhimento e objetividade. O restaurante universitário, como equipamento de apoio à permanência estudantil, precisa ser percebido como espaço coletivo eficiente e acessível. Nesse sentido, a proposta procura equilibrar simplicidade formal e racionalidade espacial, reforçando a identidade do edifício como serviço essencial à vida acadêmica.
+    </p>
+
+    <h4>Síntese projetual</h4>
+    <p>
+      Em síntese, o partido arquitetônico e a definição dos fluxos estruturam a proposta a partir da relação entre funcionamento, conforto e clareza espacial. A intenção não é apenas distribuir ambientes, mas construir uma lógica arquitetônica coerente com a finalidade do equipamento, lançando bases sólidas para o desenvolvimento das etapas seguintes do projeto.
+    </p>
+
+  </div>
+</details>
+      <div class="grid">
+        <div class="card">
+          <h3>Diretrizes Conceituais</h3>
+          <ul>
+            <li>Setorização clara entre público, produção e apoio</li>
+            <li>Separação entre fluxos de usuários e serviço</li>
+            <li>Implantação racional a partir da forma regular do lote</li>
+            <li>Prioridade para conforto ambiental e acessibilidade</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Intenção Espacial</h3>
+          <p>
+            A proposta busca uma arquitetura simples e institucional, com linguagem objetiva e organização espacial que facilite orientação, uso coletivo e futura evolução do estudo projetual.
+          </p>
+        </div>
+      </div>
+
+      <div class="highlight">
+        Modelo de estudo preliminar para apresentação acadêmica. As informações, dimensões e diretrizes poderão ser refinadas nas próximas etapas do projeto.
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Projeto acadêmico – Restaurante Universitário • Prática Profissional Supervisionada
+    </p>
+
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const tabs = document.querySelectorAll('.tab');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        button.classList.add('active');
+        document.getElementById(button.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
